@@ -1,0 +1,39 @@
+<div class="container">
+  <div class="header">
+    <h2>Product Management</h2>
+    <a class="btn btn-primary" routerLink="/products/new">+ Add Product</a>
+  </div>
+
+  <div *ngIf="loading" class="status">Loading products...</div>
+  <div *ngIf="error" class="status error">{{ error }}</div>
+
+  <table *ngIf="!loading && products.length > 0" class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.description || '-' }}</td>
+        <td>{{ product.price | currency:'INR':'symbol':'1.2-2' }}</td>
+        <td>{{ product.quantity }}</td>
+        <td>
+          <a class="btn btn-secondary" [routerLink]="['/products/edit', product.id]">Edit</a>
+          <button class="btn btn-danger" (click)="deleteProduct(product.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && products.length === 0" class="status">
+    No products found. Create your first product.
+  </div>
+</div>
